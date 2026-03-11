@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Cyberpunk Color Palette */
+  --bg-dark: #050505;
+  --bg-panel: #0d0e15;
+  --bg-glass: rgba(13, 14, 21, 0.65);
+  
+  --text-main: #e0e6ed;
+  --text-muted: #8b949e;
+  
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff003c;
+  --neon-yellow: #fcee0a;
+  --neon-purple: #b026ff;
+  --neon-green: #39ff14;
+  
+  --border-cyan: rgba(0, 240, 255, 0.3);
+  --border-pink: rgba(255, 0, 60, 0.3);
+  
+  /* Area Colors */
+  --area-method: #1a365d;
+  --area-stack: #1e4b31;
+  --area-heap: #3b1c4a;
+  
+  --eden-color: var(--neon-cyan);
+  --survivor-color: var(--neon-yellow);
+  --old-color: var(--neon-purple);
+
+  /* Fonts */
+  --font-display: 'Orbitron', sans-serif;
+  --font-ui: 'Rajdhani', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* subtle grid background for cyberpunk feel */
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Base Components */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-cyan);
+  border-radius: 8px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.glow-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5), 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.glow-text-pink {
+  color: var(--neon-pink);
+  text-shadow: 0 0 5px rgba(255, 0, 60, 0.5), 0 0 10px rgba(255, 0, 60, 0.3);
+}
+
+/* Glitch Effect */
+.glitch-wrapper {
+  position: relative;
+}
+
+/* Cyber Button */
+.cyber-btn {
+  background: transparent;
+  color: var(--neon-cyan);
+  font-family: var(--font-display);
+  border: 1px solid var(--neon-cyan);
+  padding: 10px 20px;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
+}
+
+.cyber-btn:hover {
+  background: var(--neon-cyan);
+  color: var(--bg-dark);
+  box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+.cyber-btn.danger {
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+}
+
+.cyber-btn.danger:hover {
+  background: var(--neon-pink);
+  color: var(--text-main);
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* STW (Stop The World) Overlay */
+.stw-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 0, 60, 0.15);
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: stw-glitch 0.2s linear infinite;
+}
+
+.stw-text {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--neon-pink);
+  text-transform: uppercase;
+  font-weight: 900;
+  text-shadow: 4px 4px 0px rgba(0, 240, 255, 0.8), -4px -4px 0px rgba(255, 255, 0, 0.8);
+  letter-spacing: 10px;
+}
+
+@keyframes stw-glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+
+/* Animations that are reusable */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Layout Utilities */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-cyan);
+  background: rgba(5, 5, 5, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
